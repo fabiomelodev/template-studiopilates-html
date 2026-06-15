@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Studio Pilates | Saúde, Postura e Bem-Estar em São Paulo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        [x-cloak] {
+            display: none !important;
+        }
+
+        @keyframes custom-pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+            }
+
+            50% {
+                transform: scale(1.06);
+                box-shadow: 0 0 0 12px rgba(34, 197, 94, 0);
+            }
+        }
+
+        .animate-whatsapp {
+            animation: custom-pulse 2s infinite ease-in-out;
+        }
+    </style>
+</head>
+
+<body class="bg-[#FAFAFA] text-slate-800 antialiased overflow-x-hidden">
+
+    <header x-data="{ mobileMenuOpen: false, isSticky: false }"
+        @scroll.window="isSticky = (window.scrollY > 20) ? true : false"
+        :class="isSticky ? 'bg-white/95 backdrop-blur-md shadow-sm py-4' : 'bg-transparent py-6'"
+        class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
+            <a href="#inicio" class="flex items-center space-x-2 group">
+                <span
+                    class="w-10 h-10 rounded-full bg-[#4C1D95] flex items-center justify-center text-white font-bold text-lg shadow-sm group-hover:bg-[#5B21B6] transition-colors">SP</span>
+                <span class="text-xl font-bold tracking-tight text-slate-900">Studio <span
+                        class="text-[#4C1D95]">Pilates</span></span>
+            </a>
+
+            <nav class="hidden md:flex items-center space-x-8">
+                <a href="#inicio"
+                    class="text-sm font-medium text-slate-600 hover:text-[#4C1D95] transition-colors">Início</a>
+                <a href="#sobre"
+                    class="text-sm font-medium text-slate-600 hover:text-[#4C1D95] transition-colors">Sobre</a>
+                <a href="#modalidades"
+                    class="text-sm font-medium text-slate-600 hover:text-[#4C1D95] transition-colors">Modalidades</a>
+                <a href="#beneficios"
+                    class="text-sm font-medium text-slate-600 hover:text-[#4C1D95] transition-colors">Benefícios</a>
+                <a href="#contato"
+                    class="text-sm font-medium text-slate-600 hover:text-[#4C1D95] transition-colors">Contato</a>
+            </nav>
+
+            <div class="hidden md:block">
+                <a href="#contato"
+                    class="inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-white bg-[#4C1D95] hover:bg-[#5B21B6] rounded-full shadow-sm hover:shadow transition-all duration-200">
+                    Agendar Aula Experimental
+                </a>
+            </div>
+
+            <button @click="mobileMenuOpen = !mobileMenuOpen"
+                class="md:hidden p-2 text-slate-600 hover:text-[#4C1D95] focus:outline-none" aria-label="Toggle Menu">
+                <svg x-show="!mobileMenuOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+                <svg x-show="mobileMenuOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                    x-cloak>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+
+        <div x-show="mobileMenuOpen" x-transition:enter="transition ease-out duration-200"
+            x-transition:enter-start="opacity-0 -translate-y-4" x-transition:enter-end="opacity-100 translate-y-0"
+            x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100 translate-y-0"
+            x-transition:leave-end="opacity-0 -translate-y-4"
+            class="md:hidden absolute top-full left-0 right-0 bg-white border-b border-slate-100 shadow-xl px-6 py-6 space-y-4 flex flex-col"
+            x-cloak>
+            <a href="#inicio" @click="mobileMenuOpen = false"
+                class="text-base font-medium text-slate-700 hover:text-[#4C1D95] py-2 border-b border-slate-50">Início</a>
+            <a href="#sobre" @click="mobileMenuOpen = false"
+                class="text-base font-medium text-slate-700 hover:text-[#4C1D95] py-2 border-b border-slate-50">Sobre</a>
+            <a href="#modalidades" @click="mobileMenuOpen = false"
+                class="text-base font-medium text-slate-700 hover:text-[#4C1D95] py-2 border-b border-slate-50">Modalidades</a>
+            <a href="#beneficios" @click="mobileMenuOpen = false"
+                class="text-base font-medium text-slate-700 hover:text-[#4C1D95] py-2 border-b border-slate-50">Benefícios</a>
+            <a href="#contato" @click="mobileMenuOpen = false"
+                class="text-base font-medium text-slate-700 hover:text-[#4C1D95] py-2 border-b border-slate-50">Contato</a>
+            <a href="#contato" @click="mobileMenuOpen = false"
+                class="inline-flex items-center justify-center w-full px-5 py-3 text-base font-semibold text-white bg-[#4C1D95] hover:bg-[#5B21B6] rounded-xl text-center shadow transition-colors">
+                Agendar Aula Experimental
+            </a>
+        </div>
+    </header>
+
+    <section id="inicio"
+        class="relative min-h-screen pt-24 flex items-center bg-gradient-to-br from-[#F5F2FA] via-[#FFFFFF] to-[#EFF7F5] overflow-hidden">
+        <div class="absolute top-1/4 -left-32 w-96 h-96 bg-[#4C1D95]/5 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-10 -right-20 w-96 h-96 bg-[#064E3B]/5 rounded-full blur-3xl pointer-events-none">
+        </div>
+
+        <div
+            class="max-w-7xl mx-auto px-6 py-12 lg:py-20 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center relative z-10">
+            <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+                <span
+                    class="inline-flex items-center px-4 py-1.5 rounded-full text-xs font-semibold bg-[#EFF7F5] text-[#064E3B] uppercase tracking-wider">
+                    ✨ Transforme seu corpo e mente
+                </span>
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 leading-[1.15]">
+                    Encontre seu equilíbrio, melhore sua <span class="text-[#4C1D95]">postura</span> e viva sem dores.
+                </h1>
+                <p class="text-base sm:text-lg text-slate-600 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                    Um espaço premium em São Paulo focado no seu bem-estar. Aulas personalizadas que respeitam o seu
+                    ritmo e potencializam a sua qualidade de vida.
+                </p>
+                <div class="pt-4 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                    <a href="#contato"
+                        class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-white bg-[#4C1D95] hover:bg-[#5B21B6] rounded-full shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all duration-200">
+                        Começar Agora
+                    </a>
+                    <a href="#sobre"
+                        class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-slate-700 bg-white hover:bg-slate-50 border border-slate-200 rounded-full shadow-sm hover:shadow transition-all duration-200">
+                        Conhecer o Estúdio
+                    </a>
+                </div>
+                <div
+                    class="pt-8 border-t border-slate-200/60 grid grid-cols-3 gap-4 max-w-md mx-auto lg:mx-0 text-left">
+                    <div>
+                        <p class="text-2xl font-bold text-[#4C1D95]">100%</p>
+                        <p class="text-xs text-slate-500 font-medium uppercase tracking-wider">Personalizado</p>
+                    </div>
+                    <div>
+                        <p class="text-2xl font-bold text-[#064E3B]">+500</p>
+                        <p class="text-xs text-slate-500 font-medium uppercase tracking-wider">Vidas Mudadas</p>
+                    </div>
+                    <div>
+                        <p class="text-2xl font-bold text-slate-900">Premium</p>
+                        <p class="text-xs text-slate-500 font-medium uppercase tracking-wider">Infraestrutura</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-6 relative flex justify-center">
+                <div
+                    class="relative w-full max-w-md lg:max-w-none aspect-[4/5] sm:aspect-square lg:aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl">
+                    <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&q=80&w=800"
+                        alt="Pessoa praticando Pilates em estúdio iluminado" class="w-full h-full object-cover">
+                    <div
+                        class="absolute bottom-6 left-6 right-6 bg-white/90 backdrop-blur-md p-5 rounded-2xl shadow-lg border border-white/40 flex items-center space-x-4">
+                        <div
+                            class="w-12 h-12 rounded-full bg-[#064E3B]/10 flex items-center justify-center text-[#064E3B] shrink-0">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="text-sm font-bold text-slate-900">Método Tradicional & Contemporâneo</p>
+                            <p class="text-xs text-slate-500">Aparelhos modernos e instrutores certificados.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="sobre" class="py-20 lg:py-28 bg-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            <div class="lg:col-span-6 order-2 lg:order-1 relative">
+                <div class="relative z-10 rounded-2xl overflow-hidden shadow-xl aspect-[4/3]">
+                    <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&q=80&w=800"
+                        alt="Ambiente sofisticado do estúdio de Pilates" class="w-full h-full object-cover">
+                </div>
+                <div
+                    class="absolute -bottom-6 -right-6 w-48 h-48 bg-[#4C1D95]/5 rounded-2xl -z-10 border border-[#4C1D95]/10">
+                </div>
+                <div class="absolute -top-6 -left-6 w-48 h-48 bg-[#064E3B]/5 rounded-full blur-2xl -z-10"></div>
+            </div>
+
+            <div class="lg:col-span-6 order-1 lg:order-2 space-y-6">
+                <span class="text-xs font-bold tracking-widest text-[#4C1D95] uppercase">Nossa Filosofia</span>
+                <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">
+                    Cuidado individualizado para uma vida com muito mais movimento e leveza.
+                </h2>
+                <p class="text-base text-slate-600 leading-relaxed">
+                    No <strong class="text-slate-900">Studio Pilates</strong>, acreditamos que cada corpo conta uma
+                    história única. Nosso propósito é proporcionar uma experiência de movimento consciente, unindo
+                    força, flexibilidade e reabilitação em um ambiente acolhedor no coração de São Paulo.
+                </p>
+                <p class="text-base text-slate-600 leading-relaxed">
+                    Nossas aulas são planejadas com base nas suas necessidades específicas, sejam elas alívio de dores
+                    nas costas, condicionamento físico avançado, bem-estar na gestação ou recuperação de lesões. Aqui,
+                    você é acompanhado de perto por profissionais altamente qualificados.
+                </p>
+                <div class="pt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="flex items-start space-x-3">
+                        <div
+                            class="mt-1 w-5 h-5 rounded-full bg-[#EFF7F5] flex items-center justify-center text-[#064E3B] shrink-0">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                                    d="M5 13l4 4L19 7" />
+                            </svg>
+                        </div>
+                        <p class="text-sm font-medium text-slate-700">Avaliação física detalhada</p>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <div
+                            class="mt-1 w-5 h-5 rounded-full bg-[#EFF7F5] flex items-center justify-center text-[#064E3B] shrink-0">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                                    d="M5 13l4 4L19 7" />
+                            </svg>
+                        </div>
+                        <p class="text-sm font-medium text-slate-700">Máximo de 3 alunos por instrutor</p>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <div
+                            class="mt-1 w-5 h-5 rounded-full bg-[#EFF7F5] flex items-center justify-center text-[#064E3B] shrink-0">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                                    d="M5 13l4 4L19 7" />
+                            </svg>
+                        </div>
+                        <p class="text-sm font-medium text-slate-700">Aparelhos novos e higienizados</p>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <div
+                            class="mt-1 w-5 h-5 rounded-full bg-[#EFF7F5] flex items-center justify-center text-[#064E3B] shrink-0">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                                    d="M5 13l4 4L19 7" />
+                            </svg>
+                        </div>
+                        <p class="text-sm font-medium text-slate-700">Ambiente climatizado e aconchegante</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="modalidades" class="py-20 lg:py-28 bg-[#FBFBFC]">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16 space-y-4">
+                <span class="text-xs font-bold tracking-widest text-[#064E3B] uppercase">O que oferecemos</span>
+                <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">Nossas Modalidades</h2>
+                <p class="text-base text-slate-600">
+                    Programas sob medida desenvolvidos para atender a diferentes objetivos de saúde, idade e
+                    condicionamento físico.
+                </p>
+            </div>
+
+            <div class="space-y-12">
+                <div
+                    class="bg-white rounded-3xl p-6 lg:p-8 shadow-sm hover:shadow-md transition-shadow duration-300 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-4 aspect-[4/3] rounded-2xl overflow-hidden shadow-inner">
+                        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&q=80&w=600"
+                            alt="Pilates de Aparelho" class="w-full h-full object-cover">
+                    </div>
+                    <div class="lg:col-span-8 space-y-4">
+                        <span
+                            class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[#F5F2FA] text-[#4C1D95]">Aparelhos
+                            Completos</span>
+                        <h3 class="text-2xl font-bold text-slate-900">Pilates Studio (Aparelhos)</h3>
+                        <p class="text-slate-600 leading-relaxed">
+                            Praticado nos clássicos equipamentos criados por Joseph Pilates (Reformer, Cadillac, Chair e
+                            Barrel). Utiliza um sistema de molas para guiar, assistir ou desafiar os movimentos,
+                            permitindo um trabalho muscular profundo, seguro e adaptável a qualquer nível.
+                        </p>
+                        <a href="#contato"
+                            class="inline-flex items-center text-sm font-bold text-[#4C1D95] hover:text-[#5B21B6] group">
+                            Saber horários disponíveis <svg
+                                class="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 5l7 7-7 7" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-white rounded-3xl p-6 lg:p-8 shadow-sm hover:shadow-md transition-shadow duration-300 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-4 order-1 lg:order-2 aspect-[4/3] rounded-2xl overflow-hidden shadow-inner">
+                        <img src="https://images.unsplash.com/photo-1599447421416-3414500d18a5?auto=format&fit=crop&q=80&w=600"
+                            alt="Mat Pilates Solo" class="w-full h-full object-cover">
+                    </div>
+                    <div class="lg:col-span-8 order-2 lg:order-1 space-y-4">
+                        <span
+                            class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[#EFF7F5] text-[#064E3B]">Foco
+                            em Core e Controle</span>
+                        <h3 class="text-2xl font-bold text-slate-900">Mat Pilates (Solo e Acessórios)</h3>
+                        <p class="text-slate-600 leading-relaxed">
+                            As aulas de solo desafiam o próprio peso corporal contra a gravidade. Incorporamos
+                            acessórios modernos como a Magic Circle, faixas elásticas, overballs e rolos para criar
+                            dinamismo, potencializar a estabilização do core e melhorar drasticamente o alinhamento
+                            postural.
+                        </p>
+                        <a href="#contato"
+                            class="inline-flex items-center text-sm font-bold text-[#064E3B] hover:text-[#115E59] group">
+                            Saber horários disponíveis <svg
+                                class="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 5l7 7-7 7" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-white rounded-3xl p-6 lg:p-8 shadow-sm hover:shadow-md transition-shadow duration-300 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-4 aspect-[4/3] rounded-2xl overflow-hidden shadow-inner">
+                        <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&q=80&w=600"
+                            alt="Pilates para Gestantes" class="w-full h-full object-cover">
+                    </div>
+                    <div class="lg:col-span-8 space-y-4">
+                        <span
+                            class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[#F5F2FA] text-[#4C1D95]">Gestação
+                            Segura</span>
+                        <h3 class="text-2xl font-bold text-slate-900">Pilates para Gestantes</h3>
+                        <p class="text-slate-600 leading-relaxed">
+                            Um programa delicado e focado no fortalecimento do assoalho pélvico, alívio de sobrecargas
+                            lombares e preparação respiratória para o parto. Proporciona conforto físico e conexão
+                            emocional para a mãe e o bebê durante todas as fases da gestação.
+                        </p>
+                        <a href="#contato"
+                            class="inline-flex items-center text-sm font-bold text-[#4C1D95] hover:text-[#5B21B6] group">
+                            Saber horários disponíveis <svg
+                                class="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 5l7 7-7 7" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-white rounded-3xl p-6 lg:p-8 shadow-sm hover:shadow-md transition-shadow duration-300 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-4 order-1 lg:order-2 aspect-[4/3] rounded-2xl overflow-hidden shadow-inner">
+                        <img src="https://images.unsplash.com/photo-1597452485669-2c7bb5fef90d?auto=format&fit=crop&q=80&w=600"
+                            alt="Reabilitação Física" class="w-full h-full object-cover">
+                    </div>
+                    <div class="lg:col-span-8 order-2 lg:order-1 space-y-4">
+                        <span
+                            class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[#EFF7F5] text-[#064E3B]">Fisioterapia
+                            Integrada</span>
+                        <h3 class="text-2xl font-bold text-slate-900">Reabilitação e Alívio de Dores</h3>
+                        <p class="text-slate-600 leading-relaxed">
+                            Direcionado a pessoas com hérnia de disco, escoliose, artrose ou em recuperação
+                            pós-cirúrgica. Os exercícios são meticulosamente adaptados para devolver a mobilidade das
+                            articulações afetadas, reconstruindo a confiança mecânica do corpo sem gerar impactos
+                            negativos.
+                        </p>
+                        <a href="#contato"
+                            class="inline-flex items-center text-sm font-bold text-[#064E3B] hover:text-[#115E59] group">
+                            Saber horários disponíveis <svg
+                                class="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 5l7 7-7 7" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="beneficios" class="py-20 lg:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16 space-y-4">
+                <span class="text-xs font-bold tracking-widest text-[#4C1D95] uppercase">Motivos para Praticar</span>
+                <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">Os Benefícios do Pilates</h2>
+                <p class="text-base text-slate-600">
+                    Mais que um exercício, um estilo de vida focado na longevidade e funcionalidade do seu corpo.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div
+                    class="p-6 rounded-2xl bg-[#FAFAFA] border border-slate-100 hover:border-[#4C1D95]/20 hover:bg-white transition-all duration-300 group">
+                    <div
+                        class="w-12 h-12 rounded-xl bg-[#EFF7F5] flex items-center justify-center text-[#064E3B] mb-5 group-hover:bg-[#064E3B] group-hover:text-white transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Correção Postural</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Alinha a coluna vertebral de forma consciente, neutralizando vícios de postura do ambiente de
+                        trabalho corporativo.
+                    </p>
+                </div>
+
+                <div
+                    class="p-6 rounded-2xl bg-[#FAFAFA] border border-slate-100 hover:border-[#4C1D95]/20 hover:bg-white transition-all duration-300 group">
+                    <div
+                        class="w-12 h-12 rounded-xl bg-[#EFF7F5] flex items-center justify-center text-[#064E3B] mb-5 group-hover:bg-[#064E3B] group-hover:text-white transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 7.89M9 11l3 3L22 4" />
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Ganho de Flexibilidade</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Alonga as cadeias musculares profundas, aumentando a amplitude das articulações e diminuindo a
+                        rigidez diária.
+                    </p>
+                </div>
+
+                <div
+                    class="p-6 rounded-2xl bg-[#FAFAFA] border border-slate-100 hover:border-[#4C1D95]/20 hover:bg-white transition-all duration-300 group">
+                    <div
+                        class="w-12 h-12 rounded-xl bg-[#EFF7F5] flex items-center justify-center text-[#064E3B] mb-5 group-hover:bg-[#064E3B] group-hover:text-white transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Força e Estabilização</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Fortalece o "Powerhouse" (centro de força abdominal e lombar), protegendo toda a estrutura óssea
+                        do corpo.
+                    </p>
+                </div>
+
+                <div
+                    class="p-6 rounded-2xl bg-[#FAFAFA] border border-slate-100 hover:border-[#4C1D95]/20 hover:bg-white transition-all duration-300 group">
+                    <div
+                        class="w-12 h-12 rounded-xl bg-[#EFF7F5] flex items-center justify-center text-[#064E3B] mb-5 group-hover:bg-[#064E3B] group-hover:text-white transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Alívio do Estresse</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        A respiração profunda coordenada com os movimentos desacelera a mente, aliviando tensões
+                        acumuladas pela rotina acelerada.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contato" class="py-20 lg:py-28 bg-[#F8FAFC]">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+
+            <div class="lg:col-span-5 space-y-8">
+                <div>
+                    <span class="text-xs font-bold tracking-widest text-[#064E3B] uppercase">Fale Conosco</span>
+                    <h2 class="text-3xl font-bold tracking-tight text-slate-900 mt-2">Pronto para dar o primeiro passo?
+                    </h2>
+                    <p class="text-slate-600 mt-4">
+                        Preencha os seus dados ou faça uma visita. Será um imenso prazer receber você no nosso estúdio
+                        de Pilates.
+                    </p>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="flex items-start space-x-4 p-4 rounded-xl bg-white shadow-xs">
+                        <div
+                            class="w-10 h-10 rounded-lg bg-[#F5F2FA] flex items-center justify-center text-[#4C1D95] shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="text-sm font-bold text-slate-900">Endereço</p>
+                            <p class="text-sm text-slate-600 mt-0.5">Av. Paulista, 1000 - Bela Vista - São Paulo - SP
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start space-x-4 p-4 rounded-xl bg-white shadow-xs">
+                        <div
+                            class="w-10 h-10 rounded-lg bg-[#F5F2FA] flex items-center justify-center text-[#4C1D95] shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="text-sm font-bold text-slate-900">Horário de Funcionamento</p>
+                            <p class="text-sm text-slate-600 mt-0.5">Segunda à sexta das 9h às 21h</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start space-x-4 p-4 rounded-xl bg-white shadow-xs">
+                        <div
+                            class="w-10 h-10 rounded-lg bg-[#F5F2FA] flex items-center justify-center text-[#4C1D95] shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="text-sm font-bold text-slate-900">Telefone / WhatsApp</p>
+                            <p class="text-sm text-slate-600 mt-0.5">(11) 99999-9999</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    class="rounded-2xl overflow-hidden shadow-sm border border-slate-200/60 aspect-[16/9] w-full bg-white">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3657.14582883311!2d-46.654238523772274!3d-23.563210461870932!2m3!1f0!2f0!3f0!3m2!1i1020!2i768!4f13.1!3m3!1m2!1s0x94ce59c8da0605bb%3A0x67900bfe7136d653!2sAv.%20Paulista%2C%201000%20-%20Bela%20Vista%2C%20S%C3%A3o%20Paulo%20-%20SP%2C%2001310-100!5e0!3m2!1spt-BR!2sbr!4v1710000000000!5m2!1spt-BR!2sbr"
+                        class="w-full h-full border-0" allowfullscreen="" loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+
+            <div class="lg:col-span-7 bg-white p-6 sm:p-10 rounded-3xl shadow-sm border border-slate-100">
+                <h3 class="text-xl font-bold text-slate-900 mb-6">Solicite um agendamento ou tire suas dúvidas</h3>
+
+                <form action="#" method="POST" class="space-y-5">
+                    <div>
+                        <label for="name"
+                            class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Nome
+                            Completo</label>
+                        <input type="text" id="name" name="name" placeholder="Ex: Maria Silva" required
+                            class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-[#4C1D95] focus:ring-2 focus:ring-[#4C1D95]/10 transition-all text-sm text-slate-800 placeholder-slate-400">
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="email"
+                                class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">E-mail</label>
+                            <input type="email" id="email" name="email" placeholder="Ex: maria@email.com" required
+                                class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-[#4C1D95] focus:ring-2 focus:ring-[#4C1D95]/10 transition-all text-sm text-slate-800 placeholder-slate-400">
+                        </div>
+                        <div>
+                            <label for="phone"
+                                class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Telefone
+                                / WhatsApp</label>
+                            <input type="tel" id="phone" name="phone" placeholder="Ex: (11) 99999-9999" required
+                                class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-[#4C1D95] focus:ring-2 focus:ring-[#4C1D95]/10 transition-all text-sm text-slate-800 placeholder-slate-400">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="message"
+                            class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Mensagem</label>
+                        <textarea id="message" name="message" rows="4"
+                            placeholder="Conte-nos seus objetivos ou dores que deseja tratar..." required
+                            class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-[#4C1D95] focus:ring-2 focus:ring-[#4C1D95]/10 transition-all text-sm text-slate-800 placeholder-slate-400 resize-none"></textarea>
+                    </div>
+
+                    <div class="pt-2">
+                        <button type="submit"
+                            class="w-full inline-flex items-center justify-center px-6 py-4 text-sm font-bold text-white bg-[#4C1D95] hover:bg-[#5B21B6] rounded-xl shadow-md hover:shadow-lg transition-all duration-200 cursor-pointer">
+                            Enviar Solicitação
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="bg-white border-t border-slate-100 py-12">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
+
+            <div class="flex items-center space-x-2">
+                <span
+                    class="w-8 h-8 rounded-full bg-[#4C1D95] flex items-center justify-center text-white font-bold text-sm">SP</span>
+                <span class="text-base font-bold text-slate-900">Studio Pilates</span>
+            </div>
+
+            <div class="flex items-center space-x-5">
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer"
+                    class="w-9 block p-2 rounded-full bg-slate-50 text-slate-400 hover:text-[#4C1D95] hover:bg-[#F5F2FA] transition-colors"
+                    aria-label="Acessar Instagram">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" viewBox="0 0 24 24">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                    </svg>
+                </a>
+                <a href="https://facebook.com" target="_blank" rel="noopener noreferrer"
+                    class="w-9 block p-2 rounded-full bg-slate-50 text-slate-400 hover:text-[#4C1D95] hover:bg-[#F5F2FA] transition-colors"
+                    aria-label="Acessar Facebook">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" viewBox="0 0 24 24">
+                        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                    </svg>
+                </a>
+            </div>
+
+            <div class="text-center md:text-right text-xs text-slate-400 space-y-1">
+                <p>&copy; 2026 Studio Pilates. Todos os direitos reservados.</p>
+                <p class="font-medium">Desenvolvido por <a href="https://singletemas.com.br" target="_blank"
+                        rel="noopener noreferrer" class="text-[#4C1D95] hover:underline">Single Temas</a></p>
+            </div>
+
+        </div>
+    </footer>
+
+    <a href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Gostaria%20of%20agendar%20uma%20aula%20experimental%20no%20Studio%20Pilates."
+        target="_blank" rel="noopener noreferrer"
+        class="fixed bottom-6 right-6 z-50 w-14 h-14 bg-[#25D366] text-white rounded-full shadow-2xl flex items-center justify-center text-center animate-whatsapp hover:bg-[#20ba59] transition-colors focus:outline-none group"
+        aria-label="Falar no WhatsApp">
+        <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">
+            <path
+                d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.713-1.457L0 24zm6.59-4.846c1.66.986 3.288 1.447 5.358 1.448 5.485 0 9.948-4.436 9.951-9.898.001-2.646-1.012-5.133-2.852-6.975C17.204 1.882 14.71 1.87 12.01 1.87c-5.49 0-9.953 4.437-9.957 9.899-.001 2.126.561 4.156 1.626 5.923L2.68 21.28l4.132-1.087zM17.472 14.382c-.301-.15-1.781-.879-2.056-.979-.275-.1-.475-.15-.675.15-.2.3-.775.979-.95 1.179-.175.2-.35.225-.651.075-1.026-.514-1.742-.917-2.428-2.091-.117-.2-.234-.4-.35-.6-.201-.35-.021-.54.15-.711.154-.155.302-.351.454-.526.05-.058.1-.117.15-.175.1-.175.05-.325-.025-.475-.075-.15-.675-1.625-.925-2.225-.244-.589-.493-.51-.675-.52-.172-.007-.368-.009-.565-.009-.2 0-.525.075-.8 1.025-.275 1.15-1.05 2.225-1.05 2.225s.075.15.225.412c.523.91 1.157 1.777 1.88 2.588.618.692 1.353 1.341 2.188 1.93 1.025.725 1.95.662 2.675.55.809-.124 1.781-.724 2.031-1.397.25-.673.25-1.249.175-1.397-.075-.149-.275-.249-.575-.399z" />
+        </svg>
+        <span
+            class="absolute right-16 bg-slate-900 text-white text-xs font-bold px-3 py-1.5 rounded-lg opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity whitespace-nowrap shadow">
+            Fale conosco no WhatsApp
+        </span>
+    </a>
+
+</body>
+
+</html>
